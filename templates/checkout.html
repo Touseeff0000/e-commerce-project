@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | Cloth Shop{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container pt-5">
+        <h1 class="display-5 fw-bold">Checkout</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/cart" class="text-dark">Cart</a></li>
+                <li class="breadcrumb-item active">Checkout</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <form class="needs-validation" method="POST" action="{% url 'checkout' %}">
+            {% csrf_token %}
+            <div class="row g-5">
+                <!-- Shipping Details -->
+                <div class="col-lg-7">
+                    <h5 class="fw-bold mb-4">Shipping Information</h5>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-uppercase">First Name</label>
+                            <input type="text" name="first_name" class="form-control" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-uppercase">Last Name</label>
+                            <input type="text" name="last_name" class="form-control" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-uppercase">Email Address</label>
+                            <input type="email" name="email" class="form-control" value="{{ request.user.email }}" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-uppercase">Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="03XX-XXXXXXX" required>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-uppercase">Full Shipping Address</label>
+                            <textarea name="address" class="form-control" rows="3" placeholder="House#, Street, Area, City" required></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-uppercase">City</label>
+                            <select name="city" class="form-select" required>
+                                <option value="">Choose...</option>
+                                <option value="Bahawalpur">Bahawalpur</option>
+                                <option value="Lahore">Lahore</option>
+                                <option value="Karachi">Karachi</option>
+                                <option value="Islamabad">Islamabad</option>
+                                <option value="Multan">Multan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-uppercase">Postal Code</label>
+                            <input type="text" name="postal_code" class="form-control">
+                        </div>
+                    </div>
+
+                    <hr class="my-5">
+
+                    <h5 class="fw-bold mb-4">Payment Method</h5>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="payment-option p-3 border rounded-3 mb-3 cursor-pointer active" onclick="selectPayment(this, 'jazzcash')">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="jazzcash" value="jazzcash" checked>
+                                    <label class="form-check-label fw-bold d-flex align-items-center gap-2" for="jazzcash">
+                                        <i class="bi bi-phone text-danger"></i> JazzCash
+                                    </label>
+                                </div>
+                                <p class="small text-muted mb-0 mt-2">Pay securely via your JazzCash mobile wallet.</p>
+                            </div>
+
+                            <div class="payment-option p-3 border rounded-3 mb-3 cursor-pointer" onclick="selectPayment(this, 'easypaisa')">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="easypaisa" value="easypaisa">
+                                    <label class="form-check-label fw-bold d-flex align-items-center gap-2" for="easypaisa">
+                                        <i class="bi bi-phone text-success"></i> EasyPaisa
+                                    </label>
+                                </div>
+                                <p class="small text-muted mb-0 mt-2">Instant payment using your EasyPaisa account.</p>
+                            </div>
+
+                            <div class="payment-option p-3 border rounded-3 mb-3 cursor-pointer" onclick="selectPayment(this, 'stripe')">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="stripe" value="stripe">
+                                    <label class="form-check-label fw-bold d-flex align-items-center gap-2" for="stripe">
+                                        <i class="bi bi-credit-card text-primary"></i> Credit / Debit Card (Stripe)
+                                    </label>
+                                </div>
+                                <p class="small text-muted mb-0 mt-2">Secure payment via Stripe. All major cards accepted.</p>
+                            </div>
+
+                            <div class="payment-option p-3 border rounded-3 mb-3 cursor-pointer" onclick="selectPayment(this, 'cod')">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="cod" value="cod">
+                                    <label class="form-check-label fw-bold d-flex align-items-center gap-2" for="cod">
+                                        <i class="bi bi-cash"></i> Cash on Delivery (COD)
+                                    </label>
+                                </div>
+                                <p class="small text-muted mb-0 mt-2">Pay when you receive your package.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Sidebar -->
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+                        <h5 class="fw-bold mb-4">Order Summary</h5>
+                        <ul class="list-group list-group-flush mb-4">
+                            {% for item in cart %}
+                            <li class="list-group-item px-0 border-0 d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="position-relative">
+                                        {% if item.variant.product.image %}
+                                        <img src="{{ item.variant.product.image.url }}" class="rounded-2" alt="{{ item.variant.product.name }}" style="width: 60px; height: 60px; object-fit: cover;">
+                                        {% else %}
+                                        <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=60" class="rounded-2" alt="Product" style="width: 60px; height: 60px; object-fit: cover;">
+                                        {% endif %}
+                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark">{{ item.quantity }}</span>
+                                    </div>
+                                    <div>
+                                        <h6 class="small mb-0 fw-bold">{{ item.variant.product.name }}</h6>
+                                        <p class="small text-muted mb-0">{{ item.variant.size }} / {{ item.variant.color }}</p>
+                                    </div>
+                                </div>
+                                <span class="small fw-bold">Rs. {{ item.total_price }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal</span>
+                            <span class="fw-bold">Rs. {{ cart.get_total_price }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Shipping</span>
+                            <span class="text-success fw-bold">FREE</span>
+                        </div>
+                        <hr class="my-4">
+                        <div class="d-flex justify-content-between mb-5">
+                            <span class="h5 fw-bold">Total</span>
+                            <span class="h4 fw-bold text-accent">Rs. {{ cart.get_total_price }}</span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100 py-3 mb-3">
+                            Place Order <i class="bi bi-check2-circle ms-2"></i>
+                        </button>
+                        <p class="small text-muted text-center mb-0">By placing order, you agree to our Terms and Conditions.</p>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-option { transition: var(--transition); }
+    .payment-option.active { border-color: var(--accent-color) !important; background-color: rgba(255, 62, 108, 0.05); }
+    .text-accent { color: var(--accent-color); }
+    .cursor-pointer { cursor: pointer; }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function selectPayment(el, id) {
+        document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('active'));
+        el.classList.add('active');
+        document.getElementById(id).checked = true;
+    }
+</script>
+{% endblock %}

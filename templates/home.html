@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Cloth Shop - Premium Fashion{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=2070'); height: 80vh; background-size: cover; background-position: center;">
+                <div class="carousel-caption d-flex flex-column justify-content-center h-100 text-start">
+                    <div class="container">
+                        <h6 class="text-uppercase tracking-widest mb-3 animate__animated animate__fadeInDown" style="letter-spacing: 3px;">Summer Collection 2025</h6>
+                        <h1 class="display-2 mb-4 animate__animated animate__fadeInLeft" style="font-weight: 800;">Elevate Your <br><span class="text-accent">Street Style</span></h1>
+                        <p class="lead mb-5 animate__animated animate__fadeInUp">Discover the latest trends in premium clothing for men and women.</p>
+                        <div class="animate__animated animate__fadeInUp">
+                            <a href="/products" class="btn btn-accent-custom me-3">Shop Now</a>
+                            <a href="/products?category=new" class="btn btn-outline-light px-4 py-3 border-2">View Lookbook</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Grid -->
+<section class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 mb-0">Shop By Category</h2>
+            <div class="accent-line mx-auto"></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="category-card position-relative overflow-hidden rounded-3 shadow-sm" style="min-height: 400px;">
+                    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&q=80&w=2071" class="img-fluid h-100 w-100 object-fit-cover" alt="Men">
+                    <div class="category-overlay d-flex align-items-center justify-content-center">
+                        <div class="text-center text-white px-3">
+                            <h3 class="fw-bold">MEN</h3>
+                            <p class="small text-white-50 mb-3">Premium Tees, Denim & Basics</p>
+                            <p class="mb-3">Starting from Rs. 1,499</p>
+                            <a href="/products?category=men" class="btn btn-light btn-sm px-4 rounded-pill">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="category-card position-relative overflow-hidden rounded-3 shadow-sm" style="min-height: 400px;">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=2070" class="img-fluid h-100 w-100 object-fit-cover" alt="Women">
+                    <div class="category-overlay d-flex align-items-center justify-content-center">
+                        <div class="text-center text-white px-3">
+                            <h3 class="fw-bold">WOMEN</h3>
+                            <p class="small text-white-50 mb-3">Elegant Dresses & Modern Tops</p>
+                            <p class="mb-3">Starting from Rs. 1,899</p>
+                            <a href="/products?category=women" class="btn btn-light btn-sm px-4 rounded-pill">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="category-card position-relative overflow-hidden rounded-3 shadow-sm" style="min-height: 400px;">
+                    <img src="https://images.unsplash.com/photo-1519457431-75514b723b93?auto=format&fit=crop&q=80&w=2070" class="img-fluid h-100 w-100 object-fit-cover" alt="Kids">
+                    <div class="category-overlay d-flex align-items-center justify-content-center">
+                        <div class="text-center text-white px-3">
+                            <h3 class="fw-bold">KIDS</h3>
+                            <p class="small text-white-50 mb-3">Playful & Comfortable Outfits</p>
+                            <p class="mb-3">Starting from Rs. 999</p>
+                            <a href="/products?category=kids" class="btn btn-light btn-sm px-4 rounded-pill">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="category-card position-relative overflow-hidden rounded-3 shadow-sm" style="min-height: 400px;">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=2070" class="img-fluid h-100 w-100 object-fit-cover" alt="Accessories">
+                    <div class="category-overlay d-flex align-items-center justify-content-center">
+                        <div class="text-center text-white px-3">
+                            <h3 class="fw-bold">ACCESSORIES</h3>
+                            <p class="small text-white-50 mb-3">Complete Your Look</p>
+                            <p class="mb-3">Starting from Rs. 499</p>
+                            <a href="/products?category=accessories" class="btn btn-light btn-sm px-4 rounded-pill">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="bg-light py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 mb-0">Featured Arrivals</h2>
+            <p class="text-muted mt-2">Handpicked pieces from our latest drop.</p>
+            <div class="accent-line mx-auto"></div>
+        </div>
+
+        <div id="featuredCarousel" class="carousel slide position-relative" data-bs-ride="carousel">
+            <!-- Navigation Buttons -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev" style="width: 5%; left: -5%;">
+                <span class="btn btn-outline-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: white;">
+                    <i class="bi bi-chevron-left"></i>
+                </span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next" style="width: 5%; right: -5%;">
+                <span class="btn btn-outline-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background: white;">
+                    <i class="bi bi-chevron-right"></i>
+                </span>
+            </button>
+            <div class="carousel-inner overflow-visible">
+                {% for slide in featured_slides %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <div class="row g-4">
+                        {% for product in slide %}
+                        <div class="col-lg-3 col-md-6">
+                            <div class="product-card card border-0 bg-transparent h-100">
+                                <div class="product-img-wrapper">
+                                    {% if forloop.parentloop.first and forloop.first %}
+                                        <span class="badge-new bg-danger">HOT</span>
+                                    {% elif product.created_at %}
+                                        <span class="badge-new">NEW</span>
+                                    {% endif %}
+                                    <a href="{% url 'wishlist_toggle' product.id %}" class="wishlist-btn text-decoration-none">
+                                        <i class="bi bi-heart"></i>
+                                    </a>
+                                    <a href="{% url 'product_detail' product.id %}">
+                                        {% if product.image %}
+                                            <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                                        {% elif product.image_url %}
+                                            <img src="{{ product.image_url }}" class="card-img-top" alt="{{ product.name }}">
+                                        {% else %}
+                                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=2000" class="card-img-top" alt="Placeholder">
+                                        {% endif %}
+                                    </a>
+                                    <div class="product-actions">
+                                        <a href="{% url 'cart_add' product.id %}" class="btn btn-white w-100 rounded-0 py-3 text-decoration-none">
+                                            <i class="bi bi-bag-plus me-2"></i>Add to Cart
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="card-body px-0 pt-3 flex-grow-1 d-flex flex-column text-center">
+                                    <h6 class="card-title mb-1 fw-bold text-dark">{{ product.name }}</h6>
+                                    <p class="text-muted small mb-2">{{ product.category.name }}</p>
+                                    <div class="d-flex align-items-center justify-content-between mt-auto px-2">
+                                        <div class="text-start">
+                                            <span class="fw-bold h5 mb-0 text-accent">Rs. {{ product.base_price }}</span>
+                                            <p class="text-success small mb-0 mt-1" style="font-size: 0.7rem;"><i class="bi bi-truck me-1"></i>Free Delivery</p>
+                                        </div>
+                                        <div class="stars small text-warning">
+                                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% empty %}
+                <div class="carousel-item active">
+                    <div class="row g-4 text-center py-5">
+                        <div class="col-12">
+                            <i class="bi bi-box-seam display-1 text-muted"></i>
+                            <p class="mt-3">No products available in the database yet.</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Promo Section -->
+<section class="py-5 overflow-hidden">
+    <div class="container py-5">
+        <div class="bg-dark text-white rounded-4 p-5 position-relative">
+            <div class="row align-items-center">
+                <div class="col-lg-6 z-1">
+                    <h2 class="display-3 mb-4">Flat 30% OFF</h2>
+                    <p class="lead mb-5">On all winter jackets and hoodies. Limited time offer!</p>
+                    <a href="/products?sale=1" class="btn btn-accent-custom px-5 py-3">Claim Offer</a>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block">
+                    <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=1974" class="img-fluid rounded-3 shadow-lg" alt="Promo">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .text-accent { color: var(--accent-color); }
+    .hero-section { position: relative; }
+    .carousel-caption { left: 0; right: 0; padding-bottom: 5rem; background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%); }
+    .category-card { border: 1px solid #e0e0e0; background-color: #ffffff; transition: all 0.3s ease; }
+    .category-card:hover { border-color: var(--accent-color); transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important; }
+    .category-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.1) 100%); opacity: 0.9; transition: var(--transition); }
+    .category-card:hover .category-overlay { opacity: 1; }
+    .category-card img { transition: transform 0.8s ease; width: 100%; height: 100%; object-fit: cover; }
+    .category-card:hover img { transform: scale(1.1); }
+    .accent-line { width: 60px; height: 3px; background-color: var(--accent-color); margin-top: 15px; margin-bottom: 30px; }
+    .product-actions { position: absolute; bottom: -60px; left: 0; right: 0; transition: var(--transition); }
+    .product-card:hover .product-actions { bottom: 0; }
+    .btn-white { background: white; color: black; border: none; font-weight: 600; }
+    .btn-white:hover { background: #f8f9fa; }
+</style>
+{% endblock %}

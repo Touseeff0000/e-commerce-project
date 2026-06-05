@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart | Cloth Shop{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container pt-5">
+        <h1 class="display-4 fw-bold">Your Cart</h1>
+        <p class="text-muted">You have {{ cart|length }} items in your shopping cart.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+                <div class="table-responsive">
+                    <table class="table align-middle cart-table">
+                        <thead class="bg-light">
+                            <tr class="small text-uppercase fw-bold text-muted border-0">
+                                <th class="py-3 px-4">Product</th>
+                                <th class="py-3">Price</th>
+                                <th class="py-3">Quantity</th>
+                                <th class="py-3">Subtotal</th>
+                                <th class="py-3"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart %}
+                            <tr class="border-bottom">
+                                <td class="py-4 px-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        {% if item.variant.product.image %}
+                                            <img src="{{ item.variant.product.image.url }}" class="rounded-3" alt="{{ item.variant.product.name }}" style="width: 80px; height: 80px; object-fit: cover;">
+                                        {% elif item.variant.product.image_url %}
+                                            <img src="{{ item.variant.product.image_url }}" class="rounded-3" alt="{{ item.variant.product.name }}" style="width: 80px; height: 80px; object-fit: cover;">
+                                        {% else %}
+                                            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=100" class="rounded-3" alt="Product" style="width: 80px; height: 80px; object-fit: cover;">
+                                        {% endif %}
+                                        <div>
+                                            <h6 class="fw-bold mb-1">{{ item.variant.product.name }}</h6>
+                                            <p class="small text-muted mb-0">Size: {{ item.variant.size }} | Color: {{ item.variant.color }}</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-4">Rs. {{ item.price }}</td>
+                                <td class="py-4">
+                                    <div class="input-group input-group-sm" style="width: 100px;">
+                                        <!-- In a real app, these would be forms that submit an update -->
+                                        <input type="text" class="form-control text-center px-1" value="{{ item.quantity }}" readonly>
+                                    </div>
+                                </td>
+                                <td class="py-4 fw-bold">Rs. {{ item.total_price }}</td>
+                                <td class="py-4 text-end">
+                                    <a href="{% url 'cart_remove' item.variant.id %}" class="btn btn-link text-danger p-0"><i class="bi bi-trash3 h5"></i></a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">Your cart is currently empty.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="/products" class="btn btn-outline-dark px-4 py-2"><i class="bi bi-arrow-left me-2"></i>Continue Shopping</a>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 100px;">
+                    <h5 class="fw-bold mb-4">Order Summary</h5>
+                    
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Subtotal</span>
+                        <span class="fw-bold">Rs. {{ cart.get_total_price }}</span>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Shipping</span>
+                        <span class="text-success fw-bold">FREE</span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-uppercase">Promo Code</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control border-end-0" placeholder="Enter code">
+                            <button class="btn btn-dark px-3">Apply</button>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between mb-5">
+                        <span class="h5 fw-bold">Total</span>
+                        <span class="h4 fw-bold text-accent">Rs. {{ cart.get_total_price }}</span>
+                    </div>
+
+                    <a href="/checkout" class="btn btn-primary-custom w-100 py-3 mb-3">
+                        Proceed to Checkout <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    
+                    <div class="text-center">
+                        <p class="small text-muted mb-0"><i class="bi bi-shield-check me-1"></i>Secure checkout guaranteed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-table th { background-color: #f8f9fa; border: none; }
+    .text-accent { color: var(--accent-color); }
+</style>
+{% endblock %}

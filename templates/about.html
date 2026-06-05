@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Cloth Shop{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                
+                <h1 class="display-4 fw-bold mb-4">Our Story</h1>
+                <p class="lead text-muted mb-4">Founded in 2026, Cloth Shop was born out of a passion for high-quality, sustainable fashion that doesn't break the bank.</p>
+                <p class="text-secondary mb-5">We believe that style should be accessible to everyone. We travels the world to find the finest fabrics and most skilled artisans to bring you a collection that is as unique as you are. From essential basics to statement pieces, every item in our shop is handpicked with care.</p>
+                
+                <div class="row g-4">
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-white rounded-3 shadow-sm text-center">
+                            <h2 class="h4 fw-bold mb-1">10k+</h2>
+                            <p class="small text-muted mb-0">Happy Customers</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-white rounded-3 shadow-sm text-center">
+                            <h2 class="h4 fw-bold mb-1">500+</h2>
+                            <p class="small text-muted mb-0">Unique Designs</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=2000" class="img-fluid rounded-4 shadow-lg" alt="About Cloth Shop">
+                    <div class="position-absolute bottom-0 start-0 m-4 p-4 bg-white rounded-3 shadow-lg d-none d-md-block">
+                        <h5 class="fw-bold mb-1">Quality Guaranteed</h5>
+                        <p class="small text-muted mb-0">Every stitch matters to us.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container py-5 text-center">
+        <h2 class="mb-5">Our Values</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="h1 text-accent mb-3"><i class="bi bi-heart"></i></div>
+                    <h4 class="fw-bold">Passion</h4>
+                    <p class="text-muted">We love what we do and it shows in every collection we release.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="h1 text-accent mb-3"><i class="bi bi-shield-check"></i></div>
+                    <h4 class="fw-bold">Integrity</h4>
+                    <p class="text-muted">Honesty and transparency are at the heart of our business.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="h1 text-accent mb-3"><i class="bi bi-globe"></i></div>
+                    <h4 class="fw-bold">Sustainability</h4>
+                    <p class="text-muted">We are committed to reducing our environmental footprint.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

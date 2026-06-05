@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}My Wishlist | Cloth Shop{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container pt-5">
+        <h1 class="display-4 fw-bold">My Wishlist</h1>
+        <p class="text-muted">Save your favorites for later.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for item in wishlist_items %}
+            <div class="col-lg-3 col-md-6">
+                <div class="product-card card border-0 bg-transparent h-100">
+                    <div class="product-img-wrapper position-relative">
+                        <a href="{% url 'wishlist_toggle' item.product.id %}" class="btn btn-danger btn-sm position-absolute top-0 end-0 m-3 z-1 rounded-circle" title="Remove">
+                            <i class="bi bi-x"></i>
+                        </a>
+                        <a href="{% url 'product_detail' item.product.id %}">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" class="card-img-top" alt="{{ item.product.name }}">
+                            {% elif item.product.image_url %}
+                                <img src="{{ item.product.image_url }}" class="card-img-top" alt="{{ item.product.name }}">
+                            {% else %}
+                                <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=2000" class="card-img-top" alt="Placeholder">
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="card-body px-0 pt-3 d-flex flex-column">
+                        <h6 class="card-title mb-1 fw-bold">{{ item.product.name }}</h6>
+                        <p class="text-muted small mb-2">{{ item.product.category.name }}</p>
+                        <div class="d-flex align-items-center justify-content-between mb-3 mt-auto">
+                            <span class="fw-bold h5 mb-0 text-accent">Rs. {{ item.product.base_price }}</span>
+                        </div>
+                        <a href="{% url 'product_detail' item.product.id %}" class="btn btn-dark w-100 py-2 rounded-pill">
+                            <i class="bi bi-eye me-2"></i>View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="bi bi-heart display-1 text-muted opacity-25 mb-4 d-block"></i>
+                <h3>Your wishlist is empty</h3>
+                <p class="text-muted">You haven't saved any items yet.</p>
+                <a href="{% url 'products' %}" class="btn btn-primary-custom mt-3">Start Shopping</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

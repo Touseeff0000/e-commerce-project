@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}FAQ | Cloth Shop{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light text-center">
+    <div class="container pt-5">
+        <h1 class="display-4 fw-bold">Frequently Asked Questions</h1>
+        <p class="text-muted">Find answers to common questions about shopping with us.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion accordion-flush" id="faqAccordion">
+                    <div class="accordion-item border rounded-3 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#q1">
+                                How can I track my order?
+                            </button>
+                        </h2>
+                        <div id="q1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Once your order is shipped, you will receive an email with the tracking number and a link to the courier's website.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item border rounded-3 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#q2">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="q2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                We accept JazzCash, EasyPaisa, and Cash on Delivery (COD) for all orders within Pakistan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border rounded-3 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#q3">
+                                Can I change my shipping address after placing an order?
+                            </button>
+                        </h2>
+                        <div id="q3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                You can change your address before the order is marked as "Shipped" by contacting our support team immediately.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item border rounded-3 mb-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-bold py-3" type="button" data-bs-toggle="collapse" data-bs-target="#q4">
+                                Do you offer international shipping?
+                            </button>
+                        </h2>
+                        <div id="q4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Currently, we only ship within Pakistan. We are working on expanding to international markets soon.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

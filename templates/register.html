@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | Cloth Shop{% endblock %}
+
+{% block content %}
+{% load socialaccount %}
+<section class="py-5 min-vh-100 d-flex align-items-center" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&q=80&w=2070'); background-size: cover; background-position: center;">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <!-- Messages -->
+                {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show rounded-4 mb-4" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                    <div class="card-body p-5">
+                        <div class="text-center mb-5">
+                            <h2 class="fw-bold">Join the Community</h2>
+                            <p class="text-muted">Create an account to track orders and save favorites</p>
+                        </div>
+                        
+                        <form class="row g-4" method="POST">
+                            {% csrf_token %}
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase">Full Name</label>
+                                <input type="text" name="full_name" class="form-control rounded-3 py-2" placeholder="Touseef Hussain" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase">Phone Number</label>
+                                <input type="tel" name="phone" class="form-control rounded-3 py-2" placeholder="03XX-XXXXXXX" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-uppercase">Email Address</label>
+                                <input type="email" name="email" class="form-control rounded-3 py-2" placeholder="name@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase">Password</label>
+                                <input type="password" name="password" class="form-control rounded-3 py-2" placeholder="••••••••" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-bold text-uppercase">Confirm Password</label>
+                                <input type="password" name="confirm_password" class="form-control rounded-3 py-2" placeholder="••••••••" required>
+                            </div>
+
+                            <div class="col-12 mt-5">
+                                <button type="submit" class="btn btn-primary-custom w-100 py-3 rounded-3">
+                                    Create My Account
+                                </button>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="text-center position-relative my-2">
+                                    <hr class="my-4">
+                                    <span class="bg-white px-3 text-muted small position-absolute top-50 start-50 translate-middle">OR REGISTER WITH</span>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <a href="{% provider_login_url 'google' %}" class="btn btn-outline-dark w-100 py-2 d-flex align-items-center justify-content-center gap-2 rounded-3 text-decoration-none">
+                                    <i class="bi bi-google"></i> Google
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer bg-white border-0 p-4 text-center">
+                        <p class="text-muted mb-0">Already have an account? <a href="/login" class="text-accent fw-bold text-decoration-none">Login Here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .text-accent { color: var(--accent-color); }
+    .form-control:focus { border-color: var(--accent-color); box-shadow: 0 0 0 0.25rem rgba(255, 62, 108, 0.1); }
+</style>
+{% endblock %}
